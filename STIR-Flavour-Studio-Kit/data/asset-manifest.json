@@ -1,0 +1,282 @@
+[
+  {
+    "id": "cups/classic",
+    "web": "assets/cups/classic.webp",
+    "master": "masters/cups/classic.png",
+    "width": 768,
+    "height": 1152,
+    "visibleBoundsAlpha32": [
+      138,
+      23,
+      629,
+      1110
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "cups/strawberry",
+    "web": "assets/cups/strawberry.webp",
+    "master": "masters/cups/strawberry.png",
+    "width": 768,
+    "height": 1152,
+    "visibleBoundsAlpha32": [
+      129,
+      15,
+      635,
+      1109
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "cups/mango",
+    "web": "assets/cups/mango.webp",
+    "master": "masters/cups/mango.png",
+    "width": 768,
+    "height": 1152,
+    "visibleBoundsAlpha32": [
+      122,
+      14,
+      643,
+      1118
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "cups/vanilla",
+    "web": "assets/cups/vanilla.webp",
+    "master": "masters/cups/vanilla.png",
+    "width": 768,
+    "height": 1152,
+    "visibleBoundsAlpha32": [
+      133,
+      43,
+      617,
+      1108
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "cups/blueberry",
+    "web": "assets/cups/blueberry.webp",
+    "master": "masters/cups/blueberry.png",
+    "width": 768,
+    "height": 1152,
+    "visibleBoundsAlpha32": [
+      140,
+      30,
+      626,
+      1108
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "shared/tea-leaf",
+    "web": "assets/shared/tea-leaf.webp",
+    "master": "masters/shared/tea-leaf.png",
+    "width": 1200,
+    "height": 800,
+    "visibleBoundsAlpha32": [
+      138,
+      105,
+      1147,
+      733
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "shared/ice-cube",
+    "web": "assets/shared/ice-cube.webp",
+    "master": "masters/shared/ice-cube.png",
+    "width": 1200,
+    "height": 800,
+    "visibleBoundsAlpha32": [
+      230,
+      74,
+      966,
+      739
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "shared/milk-ribbon",
+    "web": "assets/shared/milk-ribbon.webp",
+    "master": "masters/shared/milk-ribbon.png",
+    "width": 1200,
+    "height": 800,
+    "visibleBoundsAlpha32": [
+      112,
+      34,
+      1096,
+      764
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "shared/matcha-powder",
+    "web": "assets/shared/matcha-powder.webp",
+    "master": "masters/shared/matcha-powder.png",
+    "width": 1200,
+    "height": 800,
+    "visibleBoundsAlpha32": [
+      136,
+      160,
+      1046,
+      665
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/strawberry/whole",
+    "web": "assets/flavours/strawberry/whole.webp",
+    "master": "masters/flavours/strawberry/whole.png",
+    "width": 985,
+    "height": 900,
+    "visibleBoundsAlpha32": [
+      130,
+      33,
+      889,
+      869
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/strawberry/half",
+    "web": "assets/flavours/strawberry/half.webp",
+    "master": "masters/flavours/strawberry/half.png",
+    "width": 985,
+    "height": 900,
+    "visibleBoundsAlpha32": [
+      179,
+      58,
+      843,
+      847
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/strawberry/splash",
+    "web": "assets/flavours/strawberry/splash.webp",
+    "master": "masters/flavours/strawberry/splash.png",
+    "width": 1200,
+    "height": 800,
+    "visibleBoundsAlpha32": [
+      25,
+      27,
+      1175,
+      774
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/mango/cheek",
+    "web": "assets/flavours/mango/cheek.webp",
+    "master": "masters/flavours/mango/cheek.png",
+    "width": 1200,
+    "height": 800,
+    "visibleBoundsAlpha32": [
+      87,
+      27,
+      1109,
+      781
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/mango/cube",
+    "web": "assets/flavours/mango/cube.webp",
+    "master": "masters/flavours/mango/cube.png",
+    "width": 985,
+    "height": 900,
+    "visibleBoundsAlpha32": [
+      103,
+      55,
+      876,
+      842
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/mango/splash",
+    "web": "assets/flavours/mango/splash.webp",
+    "master": "masters/flavours/mango/splash.png",
+    "width": 1200,
+    "height": 600,
+    "visibleBoundsAlpha32": [
+      45,
+      13,
+      1166,
+      586
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/vanilla/pod",
+    "web": "assets/flavours/vanilla/pod.webp",
+    "master": "masters/flavours/vanilla/pod.png",
+    "width": 1200,
+    "height": 468,
+    "visibleBoundsAlpha32": [
+      26,
+      19,
+      1157,
+      424
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/vanilla/flower",
+    "web": "assets/flavours/vanilla/flower.webp",
+    "master": "masters/flavours/vanilla/flower.png",
+    "width": 1200,
+    "height": 800,
+    "visibleBoundsAlpha32": [
+      151,
+      19,
+      1043,
+      786
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/blueberry/whole",
+    "web": "assets/flavours/blueberry/whole.webp",
+    "master": "masters/flavours/blueberry/whole.png",
+    "width": 1200,
+    "height": 800,
+    "visibleBoundsAlpha32": [
+      262,
+      66,
+      938,
+      741
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/blueberry/half",
+    "web": "assets/flavours/blueberry/half.webp",
+    "master": "masters/flavours/blueberry/half.png",
+    "width": 985,
+    "height": 900,
+    "visibleBoundsAlpha32": [
+      116,
+      63,
+      865,
+      822
+    ],
+    "hasAlpha": true
+  },
+  {
+    "id": "flavours/blueberry/splash",
+    "web": "assets/flavours/blueberry/splash.webp",
+    "master": "masters/flavours/blueberry/splash.png",
+    "width": 1200,
+    "height": 800,
+    "visibleBoundsAlpha32": [
+      43,
+      27,
+      1180,
+      766
+    ],
+    "hasAlpha": true
+  }
+]

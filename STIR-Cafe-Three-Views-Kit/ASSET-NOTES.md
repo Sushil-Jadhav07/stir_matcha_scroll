@@ -1,0 +1,11 @@
+# Asset use and limits
+- This pack includes the earlier clean wide cafe, transparent original pistachio console, glass/knob/liquid support, and three NEW clean destination backgrounds.
+- Use PNG masters OR WebP runtime files, not both simultaneously.
+- Menu rows, tooltip cards, flavour pills, thumbnails, labels, icons and buttons are separate HTML/SVG/image layers. They are deliberately not baked into backgrounds.
+- Plants, windows, furniture, menu wooden frame and architecture are baked in each photographic background. They do not need separate images for this interaction; do not animate them independently. No3D/GLB scene is supplied.
+- The new closeup scenes are art-directed views. A single bitmap cannot give geometrically accurate camera travel between them. Use a modest source zoom followed by a restrained crossfade. No fake continuous3D promise.
+- mixing-bar-style-only.jpg is atmosphere/UI inspiration. Its machine differs: NEVER replace the approved pistachio console with that machine. Always use console-transparent and the current cloned renderer.
+- drinks/thumbnails are prior approved product renders, all five included. They may have small geometry differences: use them for menu/window-seat display, never swap them into the live filling renderer.
+- geometry.json, views.json and scene.json are starting anchors. Adjust clone coordinates after inspecting the actual composite; not verified exact measurements.
+- No fonts are bundled. Reuse existing project typography.
+- Prices/copy are demo data. The user local working mixer source is not included; Claude must inspect/clone it locally. This pack alone is not an npm app.

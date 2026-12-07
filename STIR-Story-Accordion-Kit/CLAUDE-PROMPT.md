@@ -1,0 +1,28 @@
+Implement a new homepage section in the existing STIR React + JavaScript + Tailwind + Vite project, matching reference/story-reference.png. Inspect the existing structure and use its fonts, spacing conventions and animation tools. This task is for the HOME PAGE, not /cafe-lab. Preserve the existing scroll preparation sequence, mixer and café route. Do not rebuild the site or change dependency versions.
+
+Create a scoped StoryAccordion component with four photographic panels: 01 GROWN, 02 WHISKED, 03 BLENDED, 04 YOURS. Copy assets/*.webp to public/assets/stir-story/ and reference real files. Use PNGs only as masters. All typography, tabs, borders, cards and controls must be HTML/CSS. Do not use the screenshot as a background or render the entire component as a single image.
+
+Visual composition: warm ivory #FBF3E7, dark forest #103A22, elegant existing editorial serif headings and clean sans-serif labels. Small top label FROM LEAF TO LITTLE RITUAL with a thin horizontal rule. Heading: There is a story in every sip. Do not add another global STIR header or navigation. Match the reference's flat edge-to-edge photographic panels with thin cream dividers, dark green vertical title tabs on the upper-left of each panel, cream numbers and vertical chapter names. No generic rounded cards or blue/olive redesign.
+
+Desktop: section max-width 1600px centered; generous but responsive heading clamp(40px,6vw,100px). Photo row height clamp(420px,44vw,600px), four panels always visible, gap 2px. At rest WHISKED is expanded: approximate proportions 16%,50%,16%,18%. Other panels expand to about 50% when hovered or keyboard-focused, and the remaining widths divide the rest; use CSS grid columns or flex-basis with min-width:0. Keep total row width constant with no horizontal page overflow. Use 600ms cubic-bezier(.22,1,.36,1) transitions; image scale 1.04 to 1 on activation. Images use object-fit:cover and each panel's focal point; tune crops so the leaf, whisk, milk stream and glass remain identifiable. A full-width image has landscape proportions; collapsed panels intentionally crop it. Keep image width tied to the row/expanded size inside overflow-hidden panels rather than visibly distorting the image as width changes.
+
+Interaction: one active chapter state, initially index 1. Pointer enter activates without moving the page or navigating; keep the last active panel on pointer leave. Keyboard focus on its chapter button activates it. Clicking also activates, supporting touch. Keep the chapter trigger and CTA separate sibling buttons, never nested controls. Give triggers aria-expanded and aria-controls, keep focus rings visible. Do not auto-cycle, bind expansion to scroll, hijack wheel/touch scrolling or trap focus.
+
+Active panel reveals a compact ivory information card at bottom-left (offset about 24px; maximum 310px; keep image subject visible). Inactive cards are hidden and inert with no hidden tabbable CTA. Fade/translate card over 200-250ms with a small delay. Vertical tabs remain visible on all four panels. For pointer focus on CTA, keep its containing chapter active.
+
+Copy and images:
+01 GROWN | 01-grown.webp | THE LEAF | It starts with a little green. | Fresh leaves, and the beginning of a daily ritual.
+02 WHISKED | 02-whisked.webp | THE WHISK | A little care changes everything. | Whisked into a smooth, foamy green moment.
+03 BLENDED | 03-blended.webp | THE BLEND | Two textures. One good mood. | Creamy milk meets matcha in a swirl worth slowing down for.
+04 YOURS | 04-yours.webp | YOUR MOMENT | Made for your kind of pause. | Choose your flavour and make the next sip yours.
+These are editorial demo captions, not verified sourcing or ingredient claims.
+
+Card CTA: Explore this chapter ↗ for first three, Make it yours ↗ for last. First three open an accessible chapter dialog with the same full image, title and description (Escape/close/backdrop close, focus managed/restored, background inert). The last CTA smoothly scrolls to the EXISTING flavour or mixer section using its actual ID, revealing its existing controls. If no target exists, open the fourth chapter dialog rather than inventing a broken link. Respect reduced motion for scrolling as well. Use the project's existing accessible dialog if available.
+
+Footer: four numbered progress buttons/segments, active one dark green and longer; clicking or keyboard activation selects its chapter. Label EXPLORE EACH CHAPTER instead of misleading SCROLL TO UNFOLD, as this interaction is hover/tap-driven. Add a restrained arrow decoration with aria-hidden.
+
+Responsive: at <=767px switch to a vertical accordion of four full-width rows with horizontal labels, active image area around 350px and inactive around 86px. Cards must fit within active rows; no rotated text on mobile. Use tap and keyboard activation. At intermediate widths reduce card dimensions and heading so all four desktop panels still fit. No sticky section or enormous empty space.
+
+Performance/accessibility: explicit image dimensions/aspect ratio, meaningful alt text, responsive WebP assets, no added WebGL or video. Prefers-reduced-motion removes width/scale/translation transitions. Avoid layout shift while loading. Scope styles to this component; remove listeners on unmount if used. Keep existing app behaviour intact.
+
+Implement fully and run the existing build. Check desktop at 1440x900 and 1920x1080, mobile at 390px, hover switching all panels, keyboard focus/activation, progress buttons, CTA dialogs and actual final-section navigation, reduced motion and horizontal overflow. Report exactly what was tested. Do not claim tests you did not run.

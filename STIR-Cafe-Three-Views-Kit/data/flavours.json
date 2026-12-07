@@ -1,0 +1,37 @@
+[
+  {
+    "id": "classic",
+    "label": "Classic oat",
+    "price": 240,
+    "fruitColor": "#eee3ca",
+    "fruitEnabled": false
+  },
+  {
+    "id": "strawberry",
+    "label": "Strawberry",
+    "price": 270,
+    "fruitColor": "#d9697d",
+    "fruitEnabled": true
+  },
+  {
+    "id": "mango",
+    "label": "Mango",
+    "price": 280,
+    "fruitColor": "#e8ad34",
+    "fruitEnabled": true
+  },
+  {
+    "id": "vanilla",
+    "label": "Vanilla",
+    "price": 260,
+    "fruitColor": "#dfcba1",
+    "fruitEnabled": true
+  },
+  {
+    "id": "blueberry",
+    "label": "Blueberry",
+    "price": 280,
+    "fruitColor": "#78548a",
+    "fruitEnabled": true
+  }
+]

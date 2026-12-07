@@ -1,0 +1,304 @@
+/* STIR café lab. Everything is scoped under .stir-cafe-lab so nothing here (or in the cloned mixer rules below) can touch the original page. */
+.stir-cafe-lab { --cream: #fbefd9; --forest: #0e3d1e; --ink: #143f26; --room: #d3d8b8; position: relative; z-index: 0; min-height: 100svh; background: var(--room); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; }
+.stir-cafe-lab *, .stir-cafe-lab *::before, .stir-cafe-lab *::after { box-sizing: border-box; }
+.stir-cafe-lab button { font: inherit; cursor: pointer; border: 0; color: inherit; background: none; }
+.stir-cafe-lab button:focus-visible, .stir-cafe-lab a:focus-visible { outline: 3px solid #0e3d1e; outline-offset: 3px; border-radius: 10px; }
+.stir-cafe-lab[data-view=mixing] button:focus-visible, .stir-cafe-lab[data-view=mixing] a:focus-visible { outline-color: #fbefd9; }
+.stir-cafe-lab .cl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---- header (lab-only; the original header is not touched) ---- */
+.stir-cafe-lab .cl-header { position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 4vw, 56px); color: #143f26; pointer-events: none; transition: color .45s; }
+.stir-cafe-lab .cl-header > * { pointer-events: auto; }
+.stir-cafe-lab[data-view=mixing] .cl-header { color: #f7ecd6; }
+.stir-cafe-lab .cl-brand { color: inherit; text-decoration: none; font-size: 26px; letter-spacing: .18em; line-height: 1; }
+.stir-cafe-lab .cl-brand span { display: block; margin-top: 6px; font-size: 9px; letter-spacing: .24em; text-transform: uppercase; opacity: .8; }
+.stir-cafe-lab .cl-header nav { display: flex; align-items: center; gap: clamp(12px, 3vw, 36px); font-size: 14px; }
+.stir-cafe-lab .cl-header nav button { min-height: 44px; padding: 0 4px; display: inline-flex; align-items: center; gap: 8px; }
+.stir-cafe-lab .cl-toggle { font-size: 12px; opacity: .75; }
+
+/* ---- the sticky scene: one world transform for room, hotspots and the mixer's place in the room ---- */
+.stir-cafe-lab .cl-section { position: relative; }
+.stir-cafe-lab .cl-stage { position: sticky; top: 0; height: 100svh; min-height: 480px; overflow: hidden; background: var(--room); isolation: isolate; }
+.stir-cafe-lab .cl-backdrop { position: absolute; inset: 0; z-index: 2; background-size: cover; background-position: center; pointer-events: none; }
+.stir-cafe-lab .cl-world, .stir-cafe-lab .cl-hotlayer { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1672 / 941; transform-origin: 0 0; will-change: transform; }
+.stir-cafe-lab .cl-world { z-index: 1; pointer-events: none; transition: filter .5s; }
+.stir-cafe-lab .cl-world img { display: block; width: 100%; height: 100%; user-select: none; }
+.stir-cafe-lab .cl-world[data-soft=on] { filter: blur(2.5px); }
+.stir-cafe-lab .cl-hotlayer { z-index: 4; pointer-events: none; }
+.stir-cafe-lab .cl-mixer-pad { position: absolute; pointer-events: auto; cursor: pointer; }
+.stir-cafe-lab .cl-hotspot { position: absolute; pointer-events: auto; display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; transform: translate(-22px, -50%) scale(var(--inv, 1)); transform-origin: 22px 50%; opacity: var(--hot, 1); padding: 0; background: none; }
+.stir-cafe-lab .cl-hotspot:hover, .stir-cafe-lab .cl-hotspot:focus-visible { z-index: 2; }
+.stir-cafe-lab .cl-hot-plus { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fbefd9; color: #0e3d1e; font-size: 26px; line-height: 1; box-shadow: 0 3px 12px #1b3a1244, 0 0 0 5px #fbefd966; transition: transform .2s ease; }
+.stir-cafe-lab .cl-hot-label { display: grid; grid-template-columns: 0fr; margin-left: 0; opacity: 0; border-radius: 99px; background: #fbefd9; color: #0e3d1e; box-shadow: 0 3px 12px #1b3a1244; transition: grid-template-columns .2s ease, margin .2s ease, opacity .2s ease; }
+.stir-cafe-lab .cl-hot-label > span { display: block; min-width: 0; overflow: hidden; white-space: nowrap; }
+.stir-cafe-lab .cl-hot-label > span > span { display: block; padding: 9px 16px 10px; font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: .01em; }
+.stir-cafe-lab .cl-hotspot:is(:hover, :focus-visible) .cl-hot-label { grid-template-columns: 1fr; margin-left: 10px; opacity: 1; }
+.stir-cafe-lab .cl-hotspot:is(:hover, :focus-visible) .cl-hot-plus { transform: scale(1.07); }
+@media (hover: none) { .stir-cafe-lab .cl-hot-label { grid-template-columns: 1fr; margin-left: 10px; opacity: 1; } }
+.stir-cafe-lab[data-hot=off] .cl-hotlayer .cl-hotspot, .stir-cafe-lab[data-hot=off] .cl-mixer-pad { visibility: hidden; pointer-events: none; }
+.stir-cafe-lab .cl-mixer-layer { position: absolute; z-index: 3; pointer-events: none; --e: 0; contain: layout style; }
+.stir-cafe-lab .cl-mixer-layer[data-active=true] { pointer-events: auto; }
+
+/* title and supporting text (screen space, not part of the room) */
+.stir-cafe-lab .cl-title { position: absolute; z-index: 5; left: clamp(20px, 5vw, 84px); top: clamp(80px, 12vh, 130px); max-width: min(520px, 40vw); pointer-events: none; }
+.stir-cafe-lab[data-title=off] .cl-title { visibility: hidden; }
+.stir-cafe-lab .cl-title h1 { margin: 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 500; font-size: clamp(40px, 5.3vw, 84px); line-height: .98; letter-spacing: -.02em; color: #2f4a16; outline: none; text-wrap: balance; }
+.stir-cafe-lab .cl-title p { margin: 18px 0 0; font-size: clamp(15px, 1.25vw, 19px); letter-spacing: .02em; color: #2f4a16; }
+.stir-cafe-lab .cl-cta { pointer-events: auto; margin-top: 22px; min-height: 48px; padding: 0 26px; border-radius: 99px; background: #0e3d1e; color: #fbefd9; font-size: 15px; font-weight: 600; letter-spacing: .03em; box-shadow: 0 6px 18px #0e3d1e44; transition: transform .2s; }
+.stir-cafe-lab .cl-cta:hover { transform: translateY(-1px); }
+.stir-cafe-lab .cl-back { display: inline-flex; align-items: center; gap: 8px; position: absolute; z-index: 7; left: clamp(16px, 4vw, 56px); top: 76px; min-height: 44px; padding: 0 20px; border-radius: 99px; background: #fbefd9; color: #0e3d1e; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px #0e3d1e33; }
+
+/* ---- destinations: full-viewport layers that cross-fade over the camera; all text and controls are real HTML ---- */
+.stir-cafe-lab .cl-view { position: fixed; inset: 0; z-index: 50; overflow: auto; overscroll-behavior: contain; background: var(--room); opacity: 0; visibility: hidden; transition: opacity .24s ease, visibility 0s linear .24s; }
+.stir-cafe-lab .cl-view[data-open=true] { opacity: 1; visibility: visible; transition: opacity .26s ease; }
+.stir-cafe-lab .cl-view h2 { margin: 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; outline: none; text-wrap: balance; }
+.stir-cafe-lab .cl-view-back { position: fixed; z-index: 3; top: 10px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 99px; background: #fbefd9; color: #0e3d1e; font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 14px #0e3d1e33; }
+
+/* header stays readable over the destination photographs */
+.stir-cafe-lab:not([data-dest=none]) .cl-header, .stir-cafe-lab[data-view=mixing] .cl-header { color: #143f26; }
+.stir-cafe-lab[data-view=mixing] .cl-header .cl-brand, .stir-cafe-lab[data-view=mixing] .cl-header nav button, .stir-cafe-lab:not([data-dest=none]) .cl-header .cl-brand, .stir-cafe-lab:not([data-dest=none]) .cl-header nav button { padding: 7px 14px; border-radius: 16px; background: #fbefd9e6; }
+/* menu: the rows live inside the photographed board (its box is computed from the same cover mapping as the photo) */
+.stir-cafe-lab .cl-view-bg { position: fixed; inset: 0; background-size: cover; background-position: center; pointer-events: none; }
+.stir-cafe-lab .cl-board { position: absolute; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: safe center; overflow: auto; padding: 2cqh 4cqw; color: #143f26; }
+.stir-cafe-lab .cl-board h2 { margin: 0 0 1.6cqh; font-weight: 600; font-size: clamp(26px, 7.2cqh, 52px); line-height: 1.05; text-align: center; }
+/* the list reserves room for one expanded row, so expanding never moves the rows under the pointer */
+.stir-cafe-lab .cl-board ul { list-style: none; flex: none; width: min(100%, 880px); min-height: calc(5 * (clamp(50px, 11cqh, 80px) + 1px) + 52px); margin: 0; padding: 0; }
+.stir-cafe-lab .cl-board li { position: relative; flex: none; border-bottom: 1px solid #143f2626; border-radius: 14px; transition: background-color .2s, box-shadow .2s; }
+.stir-cafe-lab .cl-board li::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 4px; background: var(--accent); opacity: 0; transform: scaleY(.4); transition: opacity .2s, transform .2s; }
+.stir-cafe-lab .cl-board li[data-open=true] { background: #fff8e8f2; border-bottom-color: transparent; box-shadow: 0 10px 24px -14px #3b2a0e88; }
+.stir-cafe-lab .cl-board li[data-open=true]::before { opacity: 1; transform: none; }
+.stir-cafe-lab .cl-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 16px; width: 100%; min-height: clamp(50px, 11cqh, 80px); padding: 3px 18px; text-align: left; border-radius: 14px; }
+.stir-cafe-lab .cl-board .cl-row:focus-visible { outline-offset: -3px; }
+.stir-cafe-lab .cl-row img { display: block; height: clamp(44px, 10cqh, 72px); width: auto; aspect-ratio: 240 / 280; object-fit: contain; }
+.stir-cafe-lab .cl-row-text { display: flex; flex-direction: column; min-width: 0; }
+.stir-cafe-lab .cl-row-name { font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 700; font-size: clamp(19px, 4.4cqh, 28px); line-height: 1.1; }
+.stir-cafe-lab .cl-row-desc { font-size: clamp(12px, 2.5cqh, 15px); line-height: 1.35; opacity: .8; }
+.stir-cafe-lab .cl-row-price { font-weight: 600; font-size: clamp(15px, 3.2cqh, 20px); }
+.stir-cafe-lab .cl-row-arrow { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #143f2640; transition: transform .2s, background-color .2s, color .2s; }
+.stir-cafe-lab li[data-open=true] .cl-row-arrow { background: #0e3d1e; color: #fbefd9; transform: rotate(45deg); }
+.stir-cafe-lab .cl-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .22s ease, opacity .22s ease; }
+.stir-cafe-lab li[data-open=true] .cl-more { grid-template-rows: 1fr; opacity: 1; }
+.stir-cafe-lab .cl-more-in { min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; }
+.stir-cafe-lab .cl-more-in p { margin: 0 0 6px 18px; font-size: 13px; line-height: 1.35; }
+.stir-cafe-lab .cl-mix-cta { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0 14px 6px 0; padding: 0 18px; border-radius: 99px; background: #0e3d1e; color: #fbefd9; font-size: 14px; font-weight: 600; }
+.stir-cafe-lab .cl-board-note { margin: 1.4cqh 0 0; font-size: 12px; opacity: .72; text-align: center; }
+
+/* window seat */
+.stir-cafe-lab .cl-seat-photo { position: absolute; inset: 0; overflow: hidden; background-size: cover; background-repeat: no-repeat; }
+.stir-cafe-lab .cl-seat-drink { position: absolute; max-width: none; pointer-events: none; user-select: none; }
+.stir-cafe-lab .cl-seat-shadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, #3a240f80, #3a240f33 62%, transparent); pointer-events: none; }
+.stir-cafe-lab .cl-card { position: absolute; right: clamp(14px, 2.4vw, 48px); top: 50%; transform: translateY(-50%); width: clamp(300px, 31vw, 440px); max-height: calc(100% - 100px); overflow: auto; padding: clamp(20px, 2.4vw, 36px); border-radius: 26px; background: #fbefd9eb; color: #143f26; box-shadow: 0 24px 60px -22px #3b2a0e99, 0 0 0 1px #fff8; backdrop-filter: blur(6px); }
+.stir-cafe-lab .cl-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.stir-cafe-lab .cl-eyebrow i { flex: 1; height: 1px; background: #143f2640; }
+.stir-cafe-lab .cl-card h2 { font-weight: 600; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.02; }
+.stir-cafe-lab .cl-card-copy { margin: 14px 0 18px; font-size: 16px; line-height: 1.5; }
+.stir-cafe-lab .cl-minute { display: flex; align-items: center; gap: 18px; margin: 0 0 18px; }
+.stir-cafe-lab .cl-minute svg { flex: none; }
+.stir-cafe-lab .cl-left { margin: 0; display: flex; flex-direction: column; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1; }
+.stir-cafe-lab .cl-left small { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 500; font-size: 13px; }
+.stir-cafe-lab .cl-done { margin: 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-style: italic; font-weight: 600; font-size: 24px; line-height: 1.15; }
+.stir-cafe-lab .cl-card-actions { display: flex; flex-direction: column; gap: 10px; }
+.stir-cafe-lab .cl-card-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 99px; font-size: 15px; font-weight: 600; }
+.stir-cafe-lab .cl-solid { background: #0e3d1e !important; color: #fbefd9 !important; }
+.stir-cafe-lab .cl-outline { box-shadow: inset 0 0 0 1.5px #0e3d1e; color: #0e3d1e; }
+.stir-cafe-lab .cl-fine-note { margin: 16px 0 0; font-size: 12px; opacity: .72; text-align: center; }
+
+.stir-cafe-lab .cl-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 26px clamp(20px, 5vw, 84px); background: #123f2c; color: #f4e9d2; font-size: 14px; }
+.stir-cafe-lab .cl-end a { color: inherit; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.stir-cafe-lab .cl-toast { position: fixed; z-index: 100; left: 24px; bottom: 24px; max-width: min(340px, calc(100% - 48px)); padding: 16px 20px; background: #fff9eb; color: #153f2d; font-size: 14px; box-shadow: 0 8px 40px #0002; opacity: 0; transform: translateY(14px); pointer-events: none; transition: .25s; }
+.stir-cafe-lab .cl-toast[data-show=true] { opacity: 1; transform: none; }
+
+/* ---- camera layout of the cloned mixer: the box IS the 1672x941 console canvas; everything inside scales with it (cqw) ---- */
+.stir-cafe-lab .cl-mixer { position: relative; color: var(--forest); font-variant-numeric: lining-nums tabular-nums; --ink: #143f26; }
+.stir-cafe-lab .cl-mixer[data-layout=camera] { position: absolute; inset: 0; container-type: inline-size; contain: layout style; }
+.stir-cafe-lab .cl-mixer[data-layout=camera] .cl-wrap, .stir-cafe-lab .cl-mixer[data-layout=camera] .cl-scene, .stir-cafe-lab .cl-mixer[data-layout=camera] .cl-space { position: absolute; inset: 0; }
+.stir-cafe-lab .cl-mobile { display: none; }
+.stir-cafe-lab .cl-fine { display: none; }
+.stir-cafe-lab .cl-contact { position: absolute; z-index: 0; left: 1.5%; width: 97%; top: 91%; height: 11%; border-radius: 50%; background: radial-gradient(closest-side, rgba(25, 45, 25, .38), rgba(25, 45, 25, .14) 62%, transparent); filter: blur(.5cqw); pointer-events: none; }
+/* head: sits in the plate's blank top area (and a little above it), fades in with the close-up */
+.stir-cafe-lab .cl-head { position: absolute; z-index: 6; left: 0; right: 0; top: -2.2cqw; display: flex; flex-direction: column; align-items: center; opacity: var(--e, 1); pointer-events: none; }
+.stir-cafe-lab .cl-head > * { pointer-events: auto; }
+.stir-cafe-lab .cl-head h2 { margin: 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 500; font-size: 5.6cqw; line-height: .95; letter-spacing: -.02em; color: var(--cream); text-align: center; }
+.stir-cafe-lab .cl-sub { margin: .4cqw 0 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-style: italic; font-weight: 500; font-size: 2cqw; line-height: 1.1; color: var(--cream); }
+.stir-cafe-lab .cl-pills { display: flex; justify-content: center; gap: .9cqw; margin-top: 1.1cqw; }
+.stir-cafe-lab .cl-pill { min-width: 7cqw; padding: .3cqw 1.4cqw; font-size: 1.5cqw; line-height: 1.3; }
+.stir-cafe-lab .cl-helper { margin: .7cqw 0 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.35cqw; color: #f1e4c8; }
+.stir-cafe-lab .cl-helper.is-fresh { animation: cl-helper-pulse 1.4s ease-out; }
+.stir-cafe-lab .cl-mixer[data-layout=camera] :is(.cl-lcd, .cl-chan, .cl-ticks, .cl-remix, .cl-status, .cl-reset-label, .cl-fnote, .cl-milkseg, .cl-save) { opacity: calc(var(--e, 1) * var(--e, 1)); }
+.stir-cafe-lab .cl-mixer[data-layout=camera] .cl-save:disabled span { opacity: .5; }
+.stir-cafe-lab .cl-pill:focus-visible { outline: .22cqw solid #fff3d6; outline-offset: .22cqw; }
+.stir-cafe-lab .cl-milkseg button:focus-visible, .stir-cafe-lab .cl-save:focus-visible, .stir-cafe-lab .cl-reset:focus-visible { outline: .22cqw solid var(--forest); outline-offset: .22cqw; }
+/* the neutral third recess: selected flavour colour inside the calibrated mask, plate shading re-applied on top */
+.stir-cafe-lab .cl-strip { position: absolute; z-index: 1; pointer-events: none; }
+.stir-cafe-lab .cl-mixer[data-static='true'] .cl-strip-base { transition: none; }
+
+.stir-cafe-lab .cl-tip { position: absolute; z-index: 9; transform: translate(-50%, -100%); padding: .4cqw .9cqw; border-radius: 99px; background: #0e3d1e; color: #fbefd9; font-size: max(11px, 1.15cqw); font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.stir-cafe-lab .cl-tip[data-show=true] { opacity: 1; }
+.stir-cafe-lab .cl-fly { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; max-width: none; transform-origin: 50% 50%; will-change: transform, opacity; }
+
+/* ---- stack layout (phones): room image + readable hotspot list, then the stacked mixer in normal flow ---- */
+.stir-cafe-lab .cl-stack { padding-top: 64px; }
+.stir-cafe-lab .cl-stack-hero { padding: 18px 16px 8px; }
+.stir-cafe-lab .cl-stack-hero h1 { margin: 6px 0 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 500; font-size: clamp(40px, 12vw, 60px); line-height: 1; letter-spacing: -.02em; color: #2f4a16; outline: none; }
+.stir-cafe-lab .cl-stack-hero p { margin: 10px 0 14px; font-size: 16px; color: #2f4a16; }
+.stir-cafe-lab .cl-stack-room { display: block; width: calc(100% + 32px); margin: 0 -16px; height: auto; }
+.stir-cafe-lab .cl-stack-list { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; gap: 10px; }
+.stir-cafe-lab .cl-stack-list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 20px; border-radius: 99px; background: #fbefd9; color: #0e3d1e; font-size: 17px; font-weight: 600; text-align: left; box-shadow: 0 3px 12px #1b3a1233; }
+.stir-cafe-lab .cl-stack-list span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #0e3d1e; color: #fbefd9; font-size: 22px; }
+.stir-cafe-lab .cl-stack-mixer { position: relative; margin-top: 18px; padding-top: 16px; background-color: #14472f; background-size: cover; background-position: center top; }
+.stir-cafe-lab .cl-back.cl-back-stack { position: static; margin-left: 16px; }
+.stir-cafe-lab .cl-stack-mixer { scroll-margin-top: 64px; }
+.stir-cafe-lab[data-layout=stack][data-dest=none] .cl-header { background: #d3d8b8; color: #143f26; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] { padding: 16px 0 96px; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-wrap { position: relative; display: flex; flex-direction: column; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-head { position: static; opacity: 1; padding: 0 18px; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-head h2 { font-size: clamp(44px, 13.5vw, 62px); }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-sub { font-size: 20px; margin-top: 8px; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-pills { flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-pill { min-width: 0; min-height: 44px; font-size: 18px; padding: 6px 18px; border-width: 1.5px; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-helper { font-size: 15px; margin-top: 10px; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-scene { position: relative; container-type: inline-size; aspect-ratio: 512 / 550; margin: 12px auto 0; width: calc(100% - 28px); overflow: hidden; border-radius: 26px; box-shadow: 0 14px 26px -8px #02150c88; background: #c9dc9f; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-space { position: absolute; inset: auto; width: 326.56cqw; aspect-ratio: 1672 / 941; left: -207.03cqw; top: -48.83cqw; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-mobile { display: flex; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-fine { display: block; position: static; margin: 18px 22px 0; text-align: center; font-size: 12px; color: #dfe9c8; }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-readout b { color: var(--cream); }
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-contact { display: none; }
+
+@media (max-width: 759.98px) {
+  .stir-cafe-lab .cl-brand span { display: none; }
+  .stir-cafe-lab .cl-header { padding: 0 14px; }
+  /* phones: a readable cream sheet, not tiny type inside the photographed frame */
+  .stir-cafe-lab .cl-board { position: relative; container-type: normal; display: block; overflow: visible; margin: 76px 10px 24px; padding: 22px 8px 18px; border-radius: 24px; background: #fbefd9f7; box-shadow: 0 20px 50px -24px #3b2a0e99; }
+  .stir-cafe-lab .cl-board h2 { margin: 0 10px 12px; font-size: 34px; }
+  .stir-cafe-lab .cl-board ul { min-height: 0; width: 100%; }
+  .stir-cafe-lab .cl-row { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; min-height: 76px; padding: 6px 10px 6px 12px; }
+  .stir-cafe-lab .cl-row img { height: 62px; }
+  .stir-cafe-lab .cl-row-name { font-size: 22px; }
+  .stir-cafe-lab .cl-row-desc { font-size: 13px; }
+  .stir-cafe-lab .cl-row-price { font-size: 16px; }
+  .stir-cafe-lab .cl-row-arrow { display: none; }
+  .stir-cafe-lab .cl-more-in { flex-direction: column; align-items: flex-start; }
+  .stir-cafe-lab .cl-more-in p { margin: 2px 12px 4px; font-size: 14px; }
+  .stir-cafe-lab .cl-mix-cta { margin: 0 12px 12px; }
+  .stir-cafe-lab .cl-board-note { margin: 14px 10px 0; }
+  .stir-cafe-lab .cl-seat-photo { position: relative; height: 56svh; min-height: 320px; }
+  .stir-cafe-lab .cl-card { position: relative; right: auto; top: auto; transform: none; width: auto; max-height: none; margin: -36px 10px 24px; padding: 22px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .stir-cafe-lab *, .stir-cafe-lab *::before, .stir-cafe-lab *::after { animation: none !important; transition: none !important; } }
+.stir-cafe-lab[data-static=true] .cl-world, .stir-cafe-lab[data-static=true] .cl-view { transition: none; animation: none; }
+
+/* ================= cloned mixer rules (generated) ================= */
+/* GENERATED from src/mixer/mixer.css by renaming classes to cl-* and scoping under .stir-cafe-lab; the original file is untouched. */
+.stir-cafe-lab .cl-space{position: absolute; inset: 0;}
+.stir-cafe-lab .cl-plate{position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; pointer-events: none; z-index: 0;}
+.stir-cafe-lab .cl-strip{position: absolute; z-index: 1; pointer-events: none;}
+.stir-cafe-lab .cl-lcd,.stir-cafe-lab .cl-chan,.stir-cafe-lab .cl-ticks,.stir-cafe-lab .cl-remix,.stir-cafe-lab .cl-reset-label,.stir-cafe-lab .cl-fnote,.stir-cafe-lab .cl-milkseg{z-index: 3;}
+.stir-cafe-lab .cl-strip-base{position: absolute; inset: 0; background: var(--strip); -webkit-mask: var(--strip-mask) center / 100% 100% no-repeat; mask: var(--strip-mask) center / 100% 100% no-repeat; transition: background-color .35s ease;}
+.stir-cafe-lab .cl-strip-shade{position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block;}
+.stir-cafe-lab .cl-strip.is-off .cl-strip-shade{opacity: .55;}
+.stir-cafe-lab .cl-mixer[data-static='true'] .cl-strip-base{transition: none;}
+.stir-cafe-lab .cl-sr{position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;}
+.stir-cafe-lab .cl-head > *{pointer-events: auto;}
+.stir-cafe-lab .cl-head h2{margin: 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 500; font-size: 5.6cqw; line-height: 1; letter-spacing: -.02em; color: var(--cream); text-align: center; text-wrap: balance;}
+.stir-cafe-lab .cl-sub{margin: .55cqw 0 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-style: italic; font-weight: 500; font-size: 2.15cqw; line-height: 1.1; color: var(--cream); opacity: .96;}
+.stir-cafe-lab .cl-pills{display: flex; justify-content: center; gap: .95cqw; margin-top: 1.6cqw;}
+.stir-cafe-lab .cl-pill{min-width: 7.6cqw; padding: .42cqw 1.5cqw; border-radius: 99px; background: transparent; box-shadow: none; border: .13cqw solid #f1e4c8; color: var(--cream); font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 600; font-size: 1.5cqw; line-height: 1.35; letter-spacing: .01em; transition: background-color .25s, color .25s, border-color .25s;}
+.stir-cafe-lab .cl-pill:hover{background: #fbefd91f;}
+.stir-cafe-lab .cl-pill[aria-checked='true']{background: var(--pill); border-color: var(--pill); color: var(--pill-ink); font-weight: 700;}
+@keyframes cl-helper-pulse{ 0% { opacity: .3; transform: translateY(2px); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.stir-cafe-lab .cl-pill:focus-visible{outline: .22cqw solid #fff3d6; outline-offset: .22cqw;}
+.stir-cafe-lab .cl-milk button:focus-visible,.stir-cafe-lab .cl-milkseg button:focus-visible,.stir-cafe-lab .cl-save:focus-visible,.stir-cafe-lab .cl-reset:focus-visible{outline: .22cqw solid var(--forest); outline-offset: .22cqw;}
+.stir-cafe-lab .cl-lcd{position: absolute; display: grid; place-items: center; border-radius: .6cqw;}
+.stir-cafe-lab .cl-lcd span{font-family: 'Cascadia Mono', 'Cascadia Code', Consolas, 'Courier New', ui-monospace, monospace; font-weight: 600; font-size: 2cqw; line-height: 1; letter-spacing: .03em; color: #b8f24a; text-shadow: 0 0 .6cqw #7ad02f66; font-variant-numeric: tabular-nums;}
+.stir-cafe-lab .cl-chan{position: absolute; transform: translate(-50%, -50%); font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 700; font-size: 2.5cqw; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;}
+.stir-cafe-lab .cl-ticks .cl-tick{position: absolute; transform: translate(-100%, -50%); display: flex; align-items: center; gap: .5cqw; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 600; font-size: max(12px, 1.5cqw); line-height: 1; color: var(--ink);}
+.stir-cafe-lab .cl-ticks .cl-tick b{font-weight: 600; min-width: 2.4cqw; text-align: right;}
+.stir-cafe-lab .cl-ticks .cl-tick i{display: block; width: 1.5cqw; height: 0; border-top: .1cqw solid var(--ink); opacity: .75;}
+.stir-cafe-lab .cl-ticks.is-off,.stir-cafe-lab .cl-knobwrap.is-off,.stir-cafe-lab .cl-rail.is-off{opacity: .35;}
+.stir-cafe-lab .cl-rail{position: absolute; z-index: 5; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent;}
+.stir-cafe-lab .cl-rail[data-drag]{cursor: grabbing;}
+.stir-cafe-lab .cl-rail.is-off{cursor: not-allowed; pointer-events: none;}
+.stir-cafe-lab .cl-knobwrap{position: absolute; inset: 0; z-index: 6; pointer-events: none;}
+.stir-cafe-lab .cl-knob{position: absolute; width: 5.6%; height: auto; max-width: none; filter: drop-shadow(0 .5cqw .6cqw #1b3a1244); will-change: transform; transition: top .12s ease-out, left .12s ease-out;}
+.stir-cafe-lab .cl-range{position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none;}
+.stir-cafe-lab .cl-range:focus-visible + .cl-knob{outline: .25cqw solid var(--forest); outline-offset: .25cqw; border-radius: 1.2cqw;}
+.stir-cafe-lab .cl-fnote{position: absolute; transform: translate(-50%, -50%); margin: 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.45cqw; color: var(--forest); text-align: center; white-space: nowrap;}
+.stir-cafe-lab .cl-milkseg{position: absolute; z-index: 6; transform: translate(-50%, -50%); display: flex; gap: .3cqw; padding: .25cqw; border-radius: 99px; background: #e9f1d3aa; box-shadow: inset 0 .1cqw .3cqw #3a5a1c33;}
+.stir-cafe-lab .cl-milkseg button,.stir-cafe-lab .cl-m-milk button{padding: .25cqw 1cqw; border-radius: 99px; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 700; font-size: 1.35cqw; line-height: 1.25; color: var(--forest); background: transparent; transition: background-color .2s, color .2s;}
+.stir-cafe-lab .cl-milkseg button[aria-checked='true'],.stir-cafe-lab .cl-m-milk button[aria-checked='true']{background: linear-gradient(#fbe9d0, #f0d8b4); box-shadow: 0 .15cqw .3cqw #0003, inset 0 1px 0 #fff9;}
+.stir-cafe-lab .cl-remix{position: absolute;}
+.stir-cafe-lab .cl-remix > *{position: absolute; left: 0; transform: translate(-50%, -50%); margin: 0; white-space: nowrap; font-family: 'Cormorant Garamond Variable', Georgia, serif; line-height: 1; color: var(--forest);}
+.stir-cafe-lab .cl-remix small{font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; font-size: 1.15cqw; letter-spacing: .1em; top: 0;}
+.stir-cafe-lab .cl-remix em{font-weight: 700; font-size: 2.45cqw; top: 2.15cqw;}
+.stir-cafe-lab .cl-remix .total{top: 4.78cqw; display: flex; justify-content: center; align-items: baseline; gap: .6cqw;}
+.stir-cafe-lab .cl-remix .total strong{font-weight: 700; font-size: 3.1cqw; font-variant-numeric: lining-nums tabular-nums;}
+.stir-cafe-lab .cl-remix .total span{font-weight: 600; font-size: 1.6cqw;}
+.stir-cafe-lab .cl-gshadow{position: absolute; z-index: 2; width: 17%; height: 4.2%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, #2a3a1c4d, #2a3a1c22 60%, transparent); pointer-events: none;}
+.stir-cafe-lab .cl-glass-back{position: absolute; z-index: 2; max-width: none; pointer-events: none; user-select: none; opacity: .92;}
+.stir-cafe-lab .cl-glass{position: absolute; z-index: 3; pointer-events: none;}
+.stir-cafe-lab .cl-liquid{position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;}
+.stir-cafe-lab .cl-svg{position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;}
+.stir-cafe-lab .cl-svg-in{z-index: 4;}
+.stir-cafe-lab .cl-glass-front{position: absolute; z-index: 5; max-width: none; pointer-events: none; user-select: none;}
+.stir-cafe-lab .cl-svg-out{z-index: 7;}
+.stir-cafe-lab .cl-wordmark{position: absolute; z-index: 8; transform: translate(-50%, -50%); font-family: 'DM Sans', system-ui, sans-serif; font-weight: 600; font-size: 1.1cqw; letter-spacing: .5em; padding-left: .5em; color: var(--forest); opacity: .82; pointer-events: none;}
+.stir-cafe-lab .cl-status{position: absolute; z-index: 8; transform: translate(-50%, -50%); width: 26cqw; margin: 0; text-align: center; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.45cqw; line-height: 1.15; color: var(--forest);}
+.stir-cafe-lab .cl-save{position: absolute; z-index: 6; display: flex; align-items: center; justify-content: center; border-radius: 2cqw; background: transparent; color: var(--forest); font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 700;}
+.stir-cafe-lab .cl-save span{font-size: 3.05cqw; letter-spacing: .02em; transition: color .3s, opacity .3s;}
+.stir-cafe-lab .cl-save small{position: absolute; left: 2.2cqw; top: 50%; transform: translateY(-50%); font-family: 'DM Sans', system-ui, sans-serif; font-weight: 600; font-size: 1.2cqw; letter-spacing: .02em; opacity: .7;}
+.stir-cafe-lab .cl-save:disabled{cursor: not-allowed;}
+.stir-cafe-lab .cl-save:disabled span{color: #5d6a4a; opacity: .5;}
+.stir-cafe-lab .cl-save:not(:disabled):hover{filter: brightness(1.03);}
+.stir-cafe-lab .cl-save:not(:disabled):active{transform: translateY(.2cqw);}
+.stir-cafe-lab .cl-reset-label{position: absolute; transform: translate(-50%, -50%); font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; font-size: 1.3cqw; letter-spacing: .08em; color: var(--forest);}
+.stir-cafe-lab .cl-reset{position: absolute; z-index: 6; width: 6.4%; height: 11.4%; transform: translate(-50%, -50%); border-radius: 50%; background: transparent;}
+.stir-cafe-lab .cl-reset:active{background: #0000000f;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-wrap{display: flex; flex-direction: column; align-items: stretch; aspect-ratio: auto; background: none; position: relative; z-index: 1; padding-bottom: 96px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-head{position: static; padding: 0 18px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-head h2{font-size: clamp(44px, 13.5vw, 62px);}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-sub{font-size: 20px; margin-top: 8px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-pills{flex-wrap: wrap; gap: 8px; margin-top: 16px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-pill{min-width: 0; min-height: 44px; font-size: 18px; padding: 6px 18px; border-width: 1.5px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-helper{position: static; width: auto; font-size: 15px; margin-top: 10px; text-align: center; color: var(--cream);}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-scene{position: relative; left: auto; top: auto; aspect-ratio: 512 / 550; margin-top: 12px; overflow: hidden; border-radius: 26px; width: calc(100% - 28px); margin-left: auto; margin-right: auto; box-shadow: 0 14px 26px -8px #02150c88; background: #c9dc9f;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-contact{display: none;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-space{inset: auto; width: 326.56cqw; aspect-ratio: 1672 / 941; left: -207.03cqw; top: -48.83cqw;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-desk{display: none !important;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-status{display: none;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-wordmark{font-size: 3.6cqw;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-mobile{display: flex; flex-direction: column; gap: 14px; padding: 0 14px; margin-top: 14px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-readout{text-align: center; font-family: 'Cormorant Garamond Variable', Georgia, serif; line-height: 1.05; color: var(--cream);}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-readout small{display: block; font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .1em;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-readout em{display: block; margin-top: 4px; font-weight: 700; font-size: 30px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-readout .total{margin-top: 4px; display: flex; justify-content: center; align-items: baseline; gap: 8px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-readout .total strong{font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-readout .total span{font-size: 19px; font-weight: 600;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-readout .total b{margin-left: 8px; font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 700; opacity: .8;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-status{margin: 0; text-align: center; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-style: italic; font-weight: 600; font-size: 19px; line-height: 1.2; min-height: 1.2em; color: var(--cream);}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-card{position: relative; padding: 14px 16px 12px; border-radius: 22px; background: linear-gradient(160deg, #cfe3a8, #bcd690); box-shadow: inset 0 1px 0 #fff8, inset 0 -2px 6px #5b7a2a40, 0 6px 14px #6b7f3a30;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-card.is-off{opacity: .6;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-row{display: flex; align-items: center; justify-content: space-between; gap: 12px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-row label{font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 700; font-size: 23px; letter-spacing: .02em; text-transform: uppercase;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-row .cl-lcd{position: relative; min-width: 118px; height: 40px; padding: 0 12px; background: linear-gradient(#0f3512, #1a4a1c); box-shadow: inset 0 2px 5px #000a, 0 0 0 2px #e7f0c8;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-row .cl-lcd span{font-size: 24px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-range{-webkit-appearance: none; appearance: none; display: block; width: 100%; height: 52px; margin: 8px 0 0; background: transparent; cursor: pointer; touch-action: pan-y; --p: 0%;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-range:disabled{cursor: not-allowed;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-range::-webkit-slider-runnable-track{height: 14px; border-radius: 99px; background: linear-gradient(90deg, #5b8a23 var(--p), #1f4a1a var(--p)); box-shadow: inset 0 2px 4px #000a;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-range::-moz-range-track{height: 14px; border-radius: 99px; background: #1f4a1a; box-shadow: inset 0 2px 4px #000a;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-range::-moz-range-progress{height: 14px; border-radius: 99px; background: #5b8a23;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-range::-webkit-slider-thumb{-webkit-appearance: none; width: 74px; height: 48px; margin-top: -17px; border: 0; background: var(--knob) center / contain no-repeat; filter: drop-shadow(0 4px 4px #1b3a1255);}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-range::-moz-range-thumb{width: 74px; height: 48px; border: 0; background: var(--knob) center / contain no-repeat;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-range:focus-visible{outline: 2px solid var(--forest); outline-offset: 2px; border-radius: 10px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-ticks{display: flex; justify-content: space-between; padding: 0 28px; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 700; font-size: 15px; color: var(--ink);}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-note{margin: 6px 0 0; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-style: italic; font-weight: 600; font-size: 16px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-milk{display: flex; justify-content: center; gap: 6px; padding: 6px; border-radius: 99px; background: #e9f1d3; box-shadow: inset 0 1px 4px #3a5a1c33;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-milk button{flex: 1; min-height: 44px; font-size: 20px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-actions{display: flex; align-items: stretch; gap: 12px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-save{flex: 1; min-height: 64px; border-radius: 18px; background: linear-gradient(#fbe9d0, #f1d9b6); box-shadow: inset 0 1px 0 #fff, 0 3px 0 #b99a6c, 0 8px 14px #6b4f2a44; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 700; font-size: 26px; letter-spacing: .02em; color: var(--forest);}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-save:disabled{color: #5d6a4a88; box-shadow: inset 0 1px 0 #fff, 0 2px 0 #b99a6c;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-reset{min-width: 88px; border-radius: 18px; background: #e9f1d3; box-shadow: inset 0 1px 0 #fff9, 0 2px 0 #9db36c; font-family: 'Cormorant Garamond Variable', Georgia, serif; font-weight: 700; font-size: 20px; color: var(--forest);}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-save:focus-visible,.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-reset:focus-visible,.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-m-milk button:focus-visible{outline: 2px solid var(--forest); outline-offset: 2px;}
+.stir-cafe-lab .cl-mixer[data-layout=stack] .cl-fine{position: absolute; left: 0; right: 0; bottom: 14px; padding: 0 22px; font-size: 12px; color: #3f5a2c;}
+@media (prefers-reduced-motion: reduce), (hover: none) and (pointer: coarse){.stir-cafe-lab .cl-knob{ transition: none; }}
+@media (prefers-reduced-motion: reduce){.stir-cafe-lab .cl-helper.is-fresh{ animation: none; }.stir-cafe-lab .cl-mixer *{ transition-duration: 0s !important; }}
+.stir-cafe-lab .cl-mixer[data-static='true'] .cl-knob{transition: none;}

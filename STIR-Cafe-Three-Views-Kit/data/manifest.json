@@ -1,0 +1,223 @@
+[
+  {
+    "file": "assets/cafe-room.png",
+    "bytes": 2012356,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/cafe-room.webp",
+    "bytes": 302896,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/closeup-backdrop.png",
+    "bytes": 1467130,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/closeup-backdrop.webp",
+    "bytes": 79760,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/console-transparent.png",
+    "bytes": 1170481,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/console-transparent.webp",
+    "bytes": 134614,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/drinks/blueberry.webp",
+    "bytes": 173754,
+    "width": 960,
+    "height": 960,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/drinks/classic.webp",
+    "bytes": 176282,
+    "width": 960,
+    "height": 960,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/drinks/mango.webp",
+    "bytes": 156374,
+    "width": 960,
+    "height": 960,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/drinks/strawberry.webp",
+    "bytes": 174530,
+    "width": 960,
+    "height": 960,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/drinks/vanilla.webp",
+    "bytes": 140610,
+    "width": 960,
+    "height": 960,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/fader-knob.webp",
+    "bytes": 73848,
+    "width": 964,
+    "height": 606,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/fruit-strip-mask.svg",
+    "bytes": 187
+  },
+  {
+    "file": "assets/glass-empty.png",
+    "bytes": 1267552,
+    "width": 1280,
+    "height": 1280,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/glass-empty.webp",
+    "bytes": 407932,
+    "width": 1280,
+    "height": 1280,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/glass-interior-mask.svg",
+    "bytes": 417
+  },
+  {
+    "file": "assets/ice-pebble.webp",
+    "bytes": 253666,
+    "width": 1087,
+    "height": 1000,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/icons/arrow-left.svg",
+    "bytes": 199
+  },
+  {
+    "file": "assets/icons/arrow-up-right.svg",
+    "bytes": 198
+  },
+  {
+    "file": "assets/icons/close.svg",
+    "bytes": 198
+  },
+  {
+    "file": "assets/icons/plus.svg",
+    "bytes": 194
+  },
+  {
+    "file": "assets/icons/reset.svg",
+    "bytes": 205
+  },
+  {
+    "file": "assets/icons/sun.svg",
+    "bytes": 273
+  },
+  {
+    "file": "assets/matcha-marbling.webp",
+    "bytes": 187784,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/menu-background.png",
+    "bytes": 2141648,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/menu-background.webp",
+    "bytes": 229126,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/mixing-bar-background.png",
+    "bytes": 2335738,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/mixing-bar-background.webp",
+    "bytes": 372732,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/thumbnails/blueberry.webp",
+    "bytes": 17938,
+    "width": 240,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/thumbnails/classic.webp",
+    "bytes": 19598,
+    "width": 240,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/thumbnails/mango.webp",
+    "bytes": 16784,
+    "width": 240,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/thumbnails/strawberry.webp",
+    "bytes": 18054,
+    "width": 240,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/thumbnails/vanilla.webp",
+    "bytes": 15860,
+    "width": 240,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/window-seat-background.png",
+    "bytes": 2375753,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/window-seat-background.webp",
+    "bytes": 358956,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  }
+]

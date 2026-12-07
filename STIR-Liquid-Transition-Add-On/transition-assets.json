@@ -1,0 +1,30 @@
+[
+  {
+    "file": "assets/transitions/cream-wave.webp",
+    "width": 1200,
+    "height": 619,
+    "transparent": true,
+    "master": "masters/transitions/cream-wave.png"
+  },
+  {
+    "file": "assets/transitions/matcha-streak.webp",
+    "width": 857,
+    "height": 1200,
+    "transparent": true,
+    "master": "masters/transitions/matcha-streak.png"
+  },
+  {
+    "file": "assets/transitions/cream-droplet.webp",
+    "width": 1200,
+    "height": 751,
+    "transparent": true,
+    "master": "masters/transitions/cream-droplet.png"
+  },
+  {
+    "file": "assets/transitions/matcha-droplet.webp",
+    "width": 1069,
+    "height": 963,
+    "transparent": true,
+    "master": "masters/transitions/matcha-droplet.png"
+  }
+]

@@ -1,0 +1,130 @@
+{
+  "conceptDemo": true,
+  "currency": "INR",
+  "defaults": {
+    "size": "M",
+    "milk": "Oat",
+    "sweetness": 50,
+    "ice": "Regular",
+    "quantity": 1
+  },
+  "sizeAdjustmentINR": {
+    "S": -20,
+    "M": 0,
+    "L": 40
+  },
+  "milkAdjustmentINR": {
+    "Oat": 0,
+    "Dairy": 0,
+    "Almond": 30
+  },
+  "flavours": [
+    {
+      "id": "classic",
+      "number": "01",
+      "name": "Classic Oat",
+      "headline": "Your green, remixed.",
+      "description": "Earthy matcha. Silky oat. Your daily ritual.",
+      "basePriceINR": 240,
+      "palette": {
+        "background": "#173e2b",
+        "accent": "#718258",
+        "ink": "#f4edd7"
+      },
+      "cup": "assets/glasses/classic.webp",
+      "thumbnail": "assets/thumbnails/classic.webp",
+      "preview": "previews/classic-desktop-1920x1080.webp",
+      "ingredientAssets": [
+        "assets/ingredients/tea-sprig.webp",
+        "assets/ingredients/ice-pebble.webp",
+        "assets/liquids/milk-arc.webp",
+        "assets/liquids/matcha-arc.webp"
+      ]
+    },
+    {
+      "id": "strawberry",
+      "number": "02",
+      "name": "Strawberry Matcha",
+      "headline": "Berry meets green.",
+      "description": "Sweet strawberry. Earthy matcha. Silky oat.",
+      "basePriceINR": 270,
+      "palette": {
+        "background": "#d78e9b",
+        "accent": "#efbbc2",
+        "ink": "#571725"
+      },
+      "cup": "assets/glasses/strawberry.webp",
+      "thumbnail": "assets/thumbnails/strawberry.webp",
+      "preview": "previews/strawberry-desktop-1920x1080.webp",
+      "ingredientAssets": [
+        "assets/ingredients/strawberry-fan.webp",
+        "assets/ingredients/tea-sprig.webp",
+        "assets/liquids/strawberry-arc.webp"
+      ]
+    },
+    {
+      "id": "mango",
+      "number": "03",
+      "name": "Mango Matcha",
+      "headline": "A brighter kind of green.",
+      "description": "Golden mango. Earthy matcha. A tropical remix.",
+      "basePriceINR": 280,
+      "palette": {
+        "background": "#f1aa47",
+        "accent": "#ffcf77",
+        "ink": "#153a28"
+      },
+      "cup": "assets/glasses/mango.webp",
+      "thumbnail": "assets/thumbnails/mango.webp",
+      "preview": "previews/mango-desktop-1920x1080.webp",
+      "ingredientAssets": [
+        "assets/ingredients/mango-crescent.webp",
+        "assets/ingredients/tea-sprig.webp",
+        "assets/liquids/mango-arc.webp"
+      ]
+    },
+    {
+      "id": "vanilla",
+      "number": "04",
+      "name": "Vanilla Matcha",
+      "headline": "Soft sip. Green soul.",
+      "description": "Warm vanilla. Earthy matcha. Smooth from the first sip.",
+      "basePriceINR": 260,
+      "palette": {
+        "background": "#f2e1c4",
+        "accent": "#fbf0db",
+        "ink": "#153a28"
+      },
+      "cup": "assets/glasses/vanilla.webp",
+      "thumbnail": "assets/thumbnails/vanilla.webp",
+      "preview": "previews/vanilla-desktop-1920x1080.webp",
+      "ingredientAssets": [
+        "assets/ingredients/vanilla-twist.webp",
+        "assets/ingredients/vanilla-orchid.webp",
+        "assets/liquids/milk-arc.webp"
+      ]
+    },
+    {
+      "id": "blueberry",
+      "number": "05",
+      "name": "Blueberry Matcha",
+      "headline": "A little berry unexpected.",
+      "description": "Juicy blueberry. Earthy matcha. A colourful new ritual.",
+      "basePriceINR": 280,
+      "palette": {
+        "background": "#ada5d0",
+        "accent": "#d1c9e4",
+        "ink": "#351632"
+      },
+      "cup": "assets/glasses/blueberry.webp",
+      "thumbnail": "assets/thumbnails/blueberry.webp",
+      "preview": "previews/blueberry-desktop-1920x1080.webp",
+      "ingredientAssets": [
+        "assets/ingredients/blueberry-cluster.webp",
+        "assets/ingredients/tea-sprig.webp",
+        "assets/liquids/blueberry-arc.webp"
+      ]
+    }
+  ],
+  "vessel": "cloud-glass"
+}

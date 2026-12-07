@@ -1,0 +1,68 @@
+{
+  "sceneSize": [
+    1672,
+    941
+  ],
+  "hotspots": [
+    {
+      "id": "mix",
+      "label": "Mix your drink",
+      "x": 0.68,
+      "y": 0.59
+    },
+    {
+      "id": "menu",
+      "label": "Our menu",
+      "x": 0.56,
+      "y": 0.4
+    },
+    {
+      "id": "seat",
+      "label": "The window seat",
+      "x": 0.29,
+      "y": 0.65
+    }
+  ],
+  "mixerStartRect": {
+    "x": 990,
+    "y": 420,
+    "width": 350,
+    "height": 197
+  },
+  "views": {
+    "wide": {
+      "scale": 1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "mixApproach": {
+      "scale": 1.55,
+      "focus": [
+        0.68,
+        0.58
+      ]
+    },
+    "menu": {
+      "scale": 1.55,
+      "focus": [
+        0.56,
+        0.4
+      ]
+    },
+    "seat": {
+      "scale": 1.4,
+      "focus": [
+        0.29,
+        0.65
+      ]
+    }
+  },
+  "notes": [
+    "Starting art-direction anchors; visually calibrate to actual image fit.",
+    "Use object-fit contain/cover math for room and hotspots together.",
+    "Limit room zoom; expand separate mixer into sharp closeup overlay.",
+    "Roof/walls are baked into cafe-room. Do not animate them separately."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "six-still-keyframes-not-video",
+  "frames": [
+    {
+      "id": 1,
+      "image": "assets/preparation/01-empty.webp",
+      "progress": 0
+    },
+    {
+      "id": 2,
+      "image": "assets/preparation/02-ice.webp",
+      "progress": 0.17
+    },
+    {
+      "id": 3,
+      "image": "assets/preparation/03-milk-half.webp",
+      "progress": 0.34
+    },
+    {
+      "id": 4,
+      "image": "assets/preparation/04-milk-full.webp",
+      "progress": 0.51
+    },
+    {
+      "id": 5,
+      "image": "assets/preparation/05-matcha-pour.webp",
+      "progress": 0.72
+    },
+    {
+      "id": 6,
+      "image": "assets/preparation/06-finished.webp",
+      "progress": 1
+    }
+  ],
+  "sameCanvas": true,
+  "notes": "Separate AI stills; small edge/reflection variations remain. Retain common canvas, do not individually crop glass frames. Finished frame is exactly the classic glass asset."
+}
